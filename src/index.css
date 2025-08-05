@@ -1,0 +1,160 @@
+/* Import JetBrains Mono font */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* CSS Variables matching knet.sk */
+:root {
+  --background-color: #1e1e1e;
+  --color: #4a7c59;
+  --primary: #569cd6;
+  --secondary: #c586c0;
+  --success: #98c379;
+  --warning: #d19a66;
+  --error: #f44747;
+  --font-family: 'JetBrains Mono', monospace;
+}
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--color);
+  font-family: var(--font-family);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Container and layout */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 64px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+}
+
+/* Header styles */
+.header {
+  margin-top: 16px;
+  margin-bottom: 32px;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color);
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--primary);
+}
+
+/* Main content */
+.main-content {
+  display: flex;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+/* Links list */
+.links-container {
+  width: 100%;
+  max-width: 600px;
+}
+
+.links-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color);
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.links-list {
+  list-style: none;
+}
+
+.link-item {
+  background: transparent;
+  border: var(--color) 1px dotted;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  transition: all 0.2s ease;
+  overflow: hidden;
+  padding: 4px;
+}
+
+.link-item:hover {
+  border-color: var(--primary);
+}
+
+.link {
+  display: block;
+  padding: 16px 20px;
+  text-decoration: none;
+  color: var(--color);
+}
+
+.link-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color);
+  margin-bottom: 4px;
+}
+
+.link-url {
+  font-size: 14px;
+  color: var(--color);
+  opacity: 0.7;
+  word-break: break-all;
+}
+
+.link:hover .link-title {
+  color: var(--primary);
+}
+
+.link:hover .link-url {
+  color: var(--primary);
+}
+
+/* Loading and error states */
+.loading,
+.error,
+.no-links {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--color);
+}
+
+.error {
+  color: var(--error);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .links-title {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .link {
+    padding: 14px 16px;
+  }
+}
