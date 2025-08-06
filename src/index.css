@@ -4,9 +4,9 @@
 /* CSS Variables matching knet.sk */
 :root {
   --background-color: #1e1e1e;
-  --color: #4a7c59;
-  --primary: #569cd6;
-  --secondary: #c586c0;
+  --color: #7db88a;
+  --primary: #7db3f3;
+  --secondary: #d4a5d4;
   --success: #98c379;
   --warning: #d19a66;
   --error: #f44747;
@@ -63,7 +63,7 @@ body {
 }
 
 .logo:hover {
-  color: var(--primary);
+  color: var(--secondary);
 }
 
 /* Main content */
@@ -122,12 +122,12 @@ body {
 .link-url {
   font-size: 14px;
   color: var(--color);
-  opacity: 0.7;
+  opacity: 0.8; /* Increased from 0.7 for better readability */
   word-break: break-all;
 }
 
 .link:hover .link-title {
-  color: var(--primary);
+  color: var(--secondary);
 }
 
 .link:hover .link-url {
