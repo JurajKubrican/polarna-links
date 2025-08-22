@@ -8,6 +8,7 @@ interface LinkData {
 	label: string;
 	url: string;
 	publishedAt: string;
+	emoji?: string;
 }
 
 interface LinksResponse {
@@ -16,6 +17,15 @@ interface LinksResponse {
 
 export default function LinksList() {
 	const { loading, error, data } = useQuery<LinksResponse>(GET_LINKS);
+
+	const copyToClipboard = async (url: string) => {
+		try {
+			await navigator.clipboard.writeText(url);
+			// You could add a toast notification here if you want
+		} catch (err) {
+			console.error('Failed to copy: ', err);
+		}
+	};
 
 	if (loading) return <div className="loading">Loading...</div>;
 	if (error)
@@ -31,15 +41,29 @@ export default function LinksList() {
 				{linkData.map((link) => {
 					return (
 						<li key={link.documentId} className="link-item">
-							<a
-								href={link.url}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="link"
-							>
-								<div className="link-title">{link.label}</div>
-								<div className="link-url">{link.url}</div>
-							</a>
+							<div className="link-content">
+								<a
+									href={link.url}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="link"
+								>
+									<div className="link-title">
+										{link.emoji && <span className="link-emoji">{link.emoji}</span>}
+										{link.label}
+									</div>
+									<div className="link-url">{link.url}</div>
+								</a>
+								<button
+									type="button"
+									onClick={() => copyToClipboard(link.url)}
+									className="copy-button"
+									title="Copy URL to clipboard"
+									aria-label="Copy URL to clipboard"
+								>
+									📋
+								</button>
+							</div>
 						</li>
 					);
 				})}
